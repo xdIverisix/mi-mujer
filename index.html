@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e, #ffb3b3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Pantalla de inicio - Carta cerrada */
+        #inicio {
+            text-align: center;
+            z-index: 100;
+        }
+
+        .carta-cerrada {
+            background: linear-gradient(145deg, #ff4757, #ff6b81);
+            border-radius: 20px;
+            padding: 40px 60px;
+            box-shadow: 0 10px 40px rgba(255, 71, 87, 0.5);
+            border: 5px solid #ff6b81;
+            animation: latido 2s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .carta-cerrada h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Botón estilo videojuego */
+        .btn-game {
+            background: linear-gradient(145deg, #ff6b81, #ff4757);
+            color: white;
+            border: 3px solid #fff;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.6);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-game:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.8);
+            background: linear-gradient(145deg, #ff4757, #ff6b81);
+        }
+
+        .btn-game:active {
+            transform: translateY(0);
+        }
+
+        /* Pantalla de carta abierta */
+        #carta-abierta {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            box-shadow: 0 10px 50px rgba(255, 71, 87, 0.4);
+            border: 5px solid #ff6b81;
+        }
+
+        .contenido-carta {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .foto-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .foto-container img {
+            width: 100%;
+            border-radius: 15px;
+            border: 5px solid #ff6b81;
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        .texto-carta {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(145deg, #fff0f0, #ffe0e0);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #ff6b81;
+        }
+
+        .texto-carta h2 {
+            color: #ff4757;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .texto-carta p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .btn-jardin {
+            display: block;
+            margin: 30px auto 0;
+            background: linear-gradient(145deg, #2ed573, #7bed9f);
+            color: white;
+            border: 3px solid #fff;
+            padding: 15px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(46, 213, 115, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .btn-jardin:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 213, 115, 0.8);
+        }
+
+        /* Pantalla del jardín */
+        #jardin {
+            display: none;
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(180deg, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+            overflow: hidden;
+        }
+
+        .cesta {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 100px;
+            background: linear-gradient(145deg, #8B4513, #A0522D);
+            border-radius: 0 0 50px 50px;
+            border: 4px solid #654321;
+            z-index: 10;
+        }
+
+        .cesta::before {
+            content: '🧺';
+            font-size: 80px;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .rosas-container {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .rosa {
+            width: 80px;
+            height: 80px;
+            cursor: grab;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+
+        .rosa:hover {
+            transform: scale(1.2);
+        }
+
+        .rosa:active {
+            cursor: grabbing;
+        }
+
+        .rosa.dragging {
+            opacity: 0.5;
+        }
+
+        /* Mensaje especial */
+        #mensaje-especial {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(145deg, #ff6b81, #ff4757);
+            color: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            font-size: 2em;
+            box-shadow: 0 10px 50px rgba(255, 71, 87, 0.6);
+            z-index: 1000;
+            animation: aparecer 0.5s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .jajaja {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            color: #ff4757;
+            font-weight: bold;
+            display: none;
+        }
+
+        .btn-volver {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(145deg, #ff6b81, #ff4757);
+            color: white;
+            border: 3px solid #fff;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.6);
+            display: none;
+            z-index: 1001;
+        }
+
+        .btn-volver:hover {
+            transform: translateX(-50%) translateY(-3px);
+        }
+
+        /* Decoración de fondo */
+        .decoracion {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.6;
+            animation: flotar 3s infinite ease-in-out;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .contador-rosas {
+            position: absolute;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-size: 1.2em;
+            color: #ff4757;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de inicio -->
+    <div id="inicio">
+        <div class="carta-cerrada">
+            <h1>💌 Para Ti 💌</h1>
+            <button class="btn-game" onclick="abrirCarta()"> Abrir Carta</button>
+        </div>
+    </div>
+
+    <!-- Carta abierta -->
+    <div id="carta-abierta">
+        <div class="contenido-carta">
+            <div class="foto-container">
+                <!-- ⚠️⚠️⚠️ AQUÍ PONES TU IMAGEN ⚠️⚠️⚠️ -->
+                <!-- Cambia "tu-foto.jpg" por el nombre de tu archivo de imagen -->
+                <!-- Puedes usar una URL también, ejemplo: https://ejemplo.com/foto.jpg -->
+                <img src="https://i.pinimg.com/1200x/88/6d/10/886d10ab8795de2aaaecb00c7b0824c9.jpg" alt="Foto especial" id="foto-especial">
+            </div>
+            <div class="texto-carta">
+                <h2>🌹 Feliz Día de la Mujer 🌹</h2>
+                <p>
+                    Admiro tu fuerza de voluntad porque física no tienes, tu inteligencia y tu gran corazón. 
+                    Gracias por ser una inspiración en mi vida y básicamente la primera en todo. 
+                    Que este día esté lleno de alegría por todo lo que eres y has hecho por mí.
+                </p>
+                <button class="btn-jardin" onclick="irAlJardin()">🌸 Vamos al Jardín 🌸</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jardín con rosas -->
+    <div id="jardin">
+        <div class="cesta" id="cesta"></div>
+        <div class="contador-rosas">Rosas en la cesta: <span id="contador">0</span>/10</div>
+        <div class="rosas-container" id="rosas-container"></div>
+        <div id="mensaje-especial">💖 Te amo tonta 💖</div>
+        <div class="jajaja" id="jajaja">jajaja 😂</div>
+        <button class="btn-volver" id="btn-volver" onclick="volverInicio()">🔄 Volver</button>
+    </div>
+
+    <script>
+        let rosasEnCesta = 0;
+        let totalRosas = 10;
+        let rosaEspecialClicks = 0;
+        let rosaArrastrada = null;
+
+        // Abrir carta
+        function abrirCarta() {
+            document.getElementById('inicio').style.display = 'none';
+            document.getElementById('carta-abierta').style.display = 'block';
+        }
+
+        // Ir al jardín
+        function irAlJardin() {
+            document.getElementById('carta-abierta').style.display = 'none';
+            document.getElementById('jardin').style.display = 'block';
+            crearRosas();
+            crearDecoracion();
+        }
+
+        // Crear rosas
+        function crearRosas() {
+            const container = document.getElementById('rosas-container');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < totalRosas; i++) {
+                const rosa = document.createElement('div');
+                rosa.className = 'rosa';
+                rosa.innerHTML = '🌹';
+                rosa.style.fontSize = '60px';
+                rosa.draggable = true;
+                rosa.dataset.index = i;
+                
+                // Eventos drag
+                rosa.addEventListener('dragstart', dragStart);
+                rosa.addEventListener('dragend', dragEnd);
+                
+                // Eventos touch para móviles
+                rosa.addEventListener('touchstart', touchStart, {passive: false});
+                rosa.addEventListener('touchmove', touchMove, {passive: false});
+                rosa.addEventListener('touchend', touchEnd);
+                
+                container.appendChild(rosa);
+            }
+        }
+
+        // Drag functions
+        function dragStart(e) {
+            rosaArrastrada = this;
+            setTimeout(() => this.classList.add('dragging'), 0);
+        }
+
+        function dragEnd() {
+            this.classList.remove('dragging');
+            rosaArrastrada = null;
+        }
+
+        // Touch functions para móviles
+        function touchStart(e) {
+            e.preventDefault();
+            rosaArrastrada = this;
+            this.classList.add('dragging');
+        }
+
+        function touchMove(e) {
+            e.preventDefault();
+            if (!rosaArrastrada) return;
+            
+            const touch = e.touches[0];
+            rosaArrastrada.style.position = 'fixed';
+            rosaArrastrada.style.left = touch.clientX - 40 + 'px';
+            rosaArrastrada.style.top = touch.clientY - 40 + 'px';
+            rosaArrastrada.style.zIndex = '1000';
+        }
+
+        function touchEnd(e) {
+            if (!rosaArrastrada) return;
+            
+            const cesta = document.getElementById('cesta');
+            const cestaRect = cesta.getBoundingClientRect();
+            const rosaRect = rosaArrastrada.getBoundingClientRect();
+            
+            // Verificar si está sobre la cesta
+            if (rosaRect.left < cestaRect.right &&
+                rosaRect.right > cestaRect.left &&
+                rosaRect.top < cestaRect.bottom &&
+                rosaRect.bottom > cestaRect.top) {
+                
+                manejarRosaEnCesta(rosaArrastrada);
+            } else {
+                rosaArrastrada.style.position = '';
+                rosaArrastrada.style.left = '';
+                rosaArrastrada.style.top = '';
+                rosaArrastrada.style.zIndex = '';
+            }
+            
+            rosaArrastrada.classList.remove('dragging');
+            rosaArrastrada = null;
+        }
+
+        // Manejar rosa en cesta
+        function manejarRosaEnCesta(rosa) {
+            const index = parseInt(rosa.dataset.index);
+            
+            // La última rosa (índice 9) necesita 3 clicks
+            if (index === totalRosas - 1) {
+                rosaEspecialClicks++;
+                
+                if (rosaEspecialClicks < 3) {
+                    alert(`¡Esta rosa es especial! Necesitas ${3 - rosaEspecialClicks} intento(s) más 💪`);
+                    rosa.style.position = '';
+                    rosa.style.left = '';
+                    rosa.style.top = '';
+                    rosa.style.zIndex = '';
+                    return;
+                }
+            }
+            
+            // Rosa exitosa
+            rosa.remove();
+            rosasEnCesta++;
+            document.getElementById('contador').textContent = rosasEnCesta;
+            
+            // Si es la última rosa
+            if (rosasEnCesta === totalRosas) {
+                setTimeout(() => {
+                    document.getElementById('mensaje-especial').style.display = 'block';
+                    document.getElementById('jajaja').style.display = 'block';
+                    document.getElementById('btn-volver').style.display = 'block';
+                }, 500);
+            }
+        }
+
+        // Configurar drop zone para desktop
+        document.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+
+        document.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (rosaArrastrada) {
+                const cesta = document.getElementById('cesta');
+                const cestaRect = cesta.getBoundingClientRect();
+                
+                if (e.clientX >= cestaRect.left && e.clientX <= cestaRect.right &&
+                    e.clientY >= cestaRect.top && e.clientY <= cestaRect.bottom) {
+                    manejarRosaEnCesta(rosaArrastrada);
+                }
+            }
+        });
+
+        // Crear decoración de fondo
+        function crearDecoracion() {
+            const jardin = document.getElementById('jardin');
+            const emojis = ['🦋', '🐝', '🌺', '🌻', '✨', '💫'];
+            
+            for (let i = 0; i < 15; i++) {
+                const decor = document.createElement('div');
+                decor.className = 'decoracion';
+                decor.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                decor.style.left = Math.random() * 100 + 'vw';
+                decor.style.top = Math.random() * 100 + 'vh';
+                decor.style.animationDelay = Math.random() * 2 + 's';
+                jardin.appendChild(decor);
+            }
+        }
+
+        // Volver al inicio
+        function volverInicio() {
+            rosasEnCesta = 0;
+            rosaEspecialClicks = 0;
+            document.getElementById('jardin').style.display = 'none';
+            document.getElementById('mensaje-especial').style.display = 'none';
+            document.getElementById('jajaja').style.display = 'none';
+            document.getElementById('btn-volver').style.display = 'none';
+            document.getElementById('contador').textContent = '0';
+            document.getElementById('carta-abierta').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
